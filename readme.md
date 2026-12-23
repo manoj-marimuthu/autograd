@@ -1,7 +1,7 @@
 ## Autograd
 
 a tiny autograd engine written from scratch in python.
-It was written using micrograd (andrej karpathy's autograd engine)
+It was written using andrej karpathy's autograd engine
 as the main inspiration.
 
 ### feature
@@ -11,4 +11,32 @@ as the main inspiration.
 - Backpropagation (custom iteration, learning rate)
 - Forward pass and prediction
 
+### Training neural nets
 
+An example is given in ```test.py``` on using this autograd engine
+for training a neural network. The file contains a small sample dataset
+of 12 points each assigned to 2 classes (0 or 1).
+
+<img src="assets/example.png"/>
+
+A MLP with an input layer
+(of 2 neurons), 2 hidden layers (each of 4 neurons) and 1 output layer (1 neuron)
+is created with tanh activation on the hidden layers as shown below.
+
+```
+n = MLP(2 , [4, 4, 1], ["tanh", "tanh", None])
+``` 
+
+It is then trained using backpropagation.
+
+```
+n.train(xs, y_tar, iterations= 5000, lr= 0.05, show= False)
+```
+
+The predicted value for a new sample (forward pass) is then computed and displayed.
+```
+p = n.predict(x_new)
+print("Predicted class = ", p.data)
+```
+
+This is a small example, feel free to experiment with it.
